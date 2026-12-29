@@ -1,11 +1,21 @@
 # Automatically generated daily program
-# Date: 2026-12-29 00:15:36
+# Date: 2026-12-29 21:53:05
 
-def is_palindrome(text):
-    text = str(text).lower().replace(" ", "")
-    return text == text[::-1]
+import random
+
+def simulate_guessing_game():
+    target = random.randint(1, 100)
+    print(f"Target number is {target}")
+    attempts = 0
+    while True:
+        guess = random.randint(1, 100)
+        attempts += 1
+        if guess == target:
+            print(f"Guessed {target} correctly in {attempts} attempts!")
+            break
+        elif attempts > 1000:
+            print("Took too many attempts.")
+            break
 
 if __name__ == "__main__":
-    words = ["radar", "hello", "A man a plan a canal Panama", "python"]
-    for word in words:
-        print(f"'{word}' is palindrome? {is_palindrome(word)}")
+    simulate_guessing_game()
